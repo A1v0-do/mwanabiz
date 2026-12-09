@@ -11,6 +11,9 @@ class Business(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        verbose_name_plural = 'businesses'
+
     def __str__(self):
         return self.name
 
@@ -54,6 +57,8 @@ class Transaction(models.Model):
         related_name='transactions_created',
     )
     created_at = models.DateTimeField(auto_now_add=True)
+
+    
 
     class Meta:
         ordering = ['-date', '-created_at']
